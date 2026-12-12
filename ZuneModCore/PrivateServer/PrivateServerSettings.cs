@@ -76,5 +76,7 @@ public class PrivateServerSettings
             : Convert.ToBase64String(ProtectedData.Protect(Encoding.UTF8.GetBytes(key), null, DataProtectionScope.CurrentUser));
     }
 
-    public string DefaultAdminUrl => string.IsNullOrEmpty(ServerIp) ? string.Empty : $"http://{ServerIp}:8074";
+    // The login service has no host port; it is reached through nginx/Traefik under its original
+    // name, which the Private Server mod maps to the server (HTTPS trusted via zune-root-ca.crt).
+    public string DefaultAdminUrl => "https://login.zune.net";
 }

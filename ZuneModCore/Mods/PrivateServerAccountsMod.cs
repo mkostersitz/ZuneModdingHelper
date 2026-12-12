@@ -21,7 +21,7 @@ public class PrivateServerAccountsModFactory : DIModFactoryBase<PrivateServerAcc
         Description = "Adds a user to your private Zune server, or changes a user's password. " +
             "Each apply creates one account (and its Zune member), which can then sign in to the Zune software.",
         ExtendedDescription = "Needs ZuneNetApi's account endpoint, which is on when ZUNE_ADMIN_KEY is set in the server's .env " +
-            "(then run docker compose up -d login). Enter that key here. The endpoint is on the login service, port 8074 by default. " +
+            "(then run docker compose up -d login). Enter that key here. The endpoint is on the login service at https://login.zune.net (apply the Private Server mod first). " +
             "Resetting this mod does nothing: accounts stay on the server.",
     };
 }
@@ -44,10 +44,10 @@ public class PrivateServerAccountsMod(ModMetadata metadata, ILogger<PrivateServe
 
     public override AbstractUICollection? GetDefaultOptionsUI()
     {
-        _urlBox = new AbstractTextBox("adminUrl", string.Empty, "http://192.168.1.10:8074")
+        _urlBox = new AbstractTextBox("adminUrl", string.Empty, "https://login.zune.net")
         {
             Title = "server",
-            TooltipText = "Address of ZuneNetApi's login service. Port 8074 unless you changed docker-compose.yml.",
+            TooltipText = "Address of ZuneNetApi's login service: https://login.zune.net once the Private Server mod is applied.",
         };
         _keyBox = new AbstractTextBox("adminKey_secret", string.Empty, "ZUNE_ADMIN_KEY")
         {
@@ -99,7 +99,7 @@ public class PrivateServerAccountsMod(ModMetadata metadata, ILogger<PrivateServe
         string password = _passwordBox.Value ?? string.Empty;
 
         if (url.Length == 0)
-            return "Enter the server address, such as http://192.168.1.10:8074.";
+            return "Enter the server address, such as https://login.zune.net.";
         if (key.Length == 0)
             return "Enter the admin key (ZUNE_ADMIN_KEY from the server's .env).";
         if (userName.Length == 0)
