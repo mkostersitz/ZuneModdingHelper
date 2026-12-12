@@ -67,6 +67,17 @@ public partial class WebservicesMod(ModMetadata metadata, IModCoreConfig modConf
         ("Statistics", "stats"),
     ];
 
+    private static readonly IPAddress _communityMetaservicesIp = IPAddress.Parse("135.181.88.32");
+
+    private static readonly string[] _metaservicesHostnames =
+    [
+        "toc.music.metaservices.microsoft.com",
+        "info.music.metaservices.microsoft.com",
+        "images.metaservices.microsoft.com",
+        "redir.metaservices.microsoft.com",
+        "windowsmedia.com",
+    ];
+
     private HttpClient _client;
     private CancellationTokenSource _cts = new();
     private string _methodFile;
@@ -147,15 +158,7 @@ public partial class WebservicesMod(ModMetadata metadata, IModCoreConfig modConf
         }
 
         // Also set up the metaservices hosts
-        var ipAddress = IPAddress.Parse("135.181.88.32");
-        IEnumerable<string> hostnames = [
-            "toc.music.metaservices.microsoft.com",
-            "info.music.metaservices.microsoft.com",
-            "images.metaservices.microsoft.com",
-            "redir.metaservices.microsoft.com",
-            "windowsmedia.com",
-        ];
-        var newEntries = hostnames.Select(h => new HostsEntry(ipAddress, h));
+        var newEntries = _metaservicesHostnames.Select(h => new HostsEntry(_communityMetaservicesIp, h));
         await HostsEditor.AddOrUpdateHostnamesWithIPAsync(newEntries);
 
         return errorMessage;
@@ -176,10 +179,14 @@ public partial class WebservicesMod(ModMetadata metadata, IModCoreConfig modConf
                     break;
 
                 case ApplicationMethod.HostsEntries:
-                    // TODO: Remove entries from hosts file
-                    return $"Automatic removal of hosts file entries is not yet supported. Please manually remove any entries for zune.net and its subdomains from your hosts file.";
+                    // Remove the zune.net names this mod mapped to the community servers
+                    await HostsEditor.RemoveHostnamesAsync(_knownSubdomains.Select(e => GetDomainName(e.subdomain, "zune.net")));
                     break;
             }
+
+            // Remove the metaservices entries added on apply, but only where they still
+            // point at the community server (so the Private Server mod's entries stay).
+            await HostsEditor.RemoveHostnamesAsync(_metaservicesHostnames, [_communityMetaservicesIp]);
 
             // Clear application method file
             try

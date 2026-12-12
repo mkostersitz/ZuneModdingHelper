@@ -5,11 +5,14 @@
     xmlns:behaviors="http://schemas.microsoft.com/xaml/behaviors"
     xmlns:abstractUI="clr-namespace:OwlCore.AbstractUI.ViewModels;assembly=OwlCore.AbstractUI"
     xmlns:convertvis="clr-namespace:OwlCore.Wpf.Converters.Bools.Visible"
-    xmlns:controls="clr-namespace:OwlCore.Wpf.AbstractUI.Controls">
+    xmlns:controls="clr-namespace:OwlCore.Wpf.AbstractUI.Controls"
+    xmlns:absBehaviors="clr-namespace:OwlCore.Wpf.AbstractUI.Behaviors">
 
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="pack://application:,,,/OwlCore.Wpf;component/AbstractUI/Themes/AbstractUIResources.xaml" />
     </ResourceDictionary.MergedDictionaries>
+
+    <absBehaviors:SecretIdToVisibilityConverter x:Key="SecretIdToVis" />
 
     <DataTemplate x:Key="DefaultAbstractTextBoxTemplate" DataType="abstractUI:AbstractTextBoxViewModel">
         <StackPanel>
@@ -21,8 +24,15 @@
                        Visibility="{Binding Subtitle, Converter={StaticResource NotNullToVis}}"
                        Style="{DynamicResource AbstractUICollectionSubtitleStyle}" />
 
+            <!-- IDs ending in "_secret" (passwords, keys) are masked. -->
+            <PasswordBox Margin="0,5,0,0"
+                         absBehaviors:SecretTextBox.BindToViewModel="True"
+                         Visibility="{Binding Id, Mode=OneTime, Converter={StaticResource SecretIdToVis}}"
+                         ToolTipService.ToolTip="{Binding TooltipText, Mode=OneWay}" />
+
             <TextBox Text="{Binding Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                      Margin="0,5,0,0"
+                     Visibility="{Binding Id, Mode=OneTime, Converter={StaticResource SecretIdToVis}, ConverterParameter=invert}"
                      ToolTipService.ToolTip="{Binding TooltipText, Mode=OneWay}">
                 <behaviors:Interaction.Triggers>
                     <behaviors:EventTrigger EventName="TextChanging">

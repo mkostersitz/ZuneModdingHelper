@@ -14,6 +14,7 @@
         <PackageReference Include="OwlCore" Version="0.4.1" />
         <PackageReference Include="OwlCore.AbstractUI" Version="0.0.0" />
         <PackageReference Include="System.IO.FileSystem.AccessControl" Version="5.0.0" />
+        <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
         <PackageReference Include="TagLibSharp" Version="2.3.0" />
         <PackageReference Include="Vanara.PInvoke.Kernel32" Version="3.4.17" />
         <PackageReference Include="Vanara.PInvoke.Security" Version="3.4.17" />
