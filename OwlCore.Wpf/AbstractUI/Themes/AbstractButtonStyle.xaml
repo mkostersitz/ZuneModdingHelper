@@ -5,7 +5,8 @@
     xmlns:behaviors="http://schemas.microsoft.com/xaml/behaviors"
     xmlns:abstractUI="clr-namespace:OwlCore.AbstractUI.ViewModels;assembly=OwlCore.AbstractUI"
     xmlns:controls="clr-namespace:OwlCore.Wpf.AbstractUI.Controls"
-    xmlns:local="clr-namespace:OwlCore.Wpf.AbstractUI.Themes">
+    xmlns:local="clr-namespace:OwlCore.Wpf.AbstractUI.Themes"
+    xmlns:absBehaviors="clr-namespace:OwlCore.Wpf.AbstractUI.Behaviors">
 
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="pack://application:,,,/OwlCore.Wpf;component/AbstractUI/Themes/AbstractUIResources.xaml" />
@@ -41,7 +42,7 @@
                        Visibility="{Binding Path=Subtitle, Converter={StaticResource NotNullToVis}}"
                        Style="{DynamicResource AbstractUICollectionSubtitleStyle}" />
 
-            <Button Style="{Binding Type, Converter={StaticResource ButtonStyleSelector}, Mode=OneWay}" Command="{Binding ClickCommand}">
+            <Button Style="{Binding Type, Converter={StaticResource ButtonStyleSelector}, Mode=OneWay}" absBehaviors:AbstractButtonClick.IsEnabled="True">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
