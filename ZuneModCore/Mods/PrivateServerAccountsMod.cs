@@ -1,4 +1,4 @@
-using Microsoft.Extensions.Logging;
+﻿using Microsoft.Extensions.Logging;
 using OwlCore.AbstractUI.Models;
 using OwlCore.ComponentModel;
 using System;
@@ -93,7 +93,7 @@ public class PrivateServerAccountsMod(ModMetadata metadata, ILogger<PrivateServe
     public override async Task<string?> Apply()
     {
         string url = _urlBox.Value?.Trim() ?? string.Empty;
-        string key = _keyBox.Value ?? string.Empty;
+        string key = CleanKey(_keyBox.Value);
         string userName = _userBox.Value?.Trim() ?? string.Empty;
         string zuneTag = _tagBox.Value?.Trim() ?? string.Empty;
         string password = _passwordBox.Value ?? string.Empty;
@@ -135,6 +135,19 @@ public class PrivateServerAccountsMod(ModMetadata metadata, ILogger<PrivateServe
         return null;
     }
 
+    /// <summary>
+    /// Accepts the key as copied from .env: drops surrounding whitespace and quotes and a
+    /// leading "ZUNE_ADMIN_KEY=", which are easy to paste by accident.
+    /// </summary>
+    internal static string CleanKey(string? value)
+    {
+        var key = (value ?? string.Empty).Trim();
+        const string prefix = "ZUNE_ADMIN_KEY=";
+        if (key.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+            key = key[prefix.Length..].Trim();
+        return key.Trim('"', '\'').Trim();
+    }
+
     public override Task<string?> Reset() => Task.FromResult<string?>(null);
 
     private async Task SaveSettingsAsync(string url, string key)
@@ -148,7 +161,7 @@ public class PrivateServerAccountsMod(ModMetadata metadata, ILogger<PrivateServe
     private async void OnListClicked(object? sender, EventArgs e)
     {
         string url = _urlBox.Value?.Trim() ?? string.Empty;
-        string key = _keyBox.Value ?? string.Empty;
+        string key = CleanKey(_keyBox.Value);
         if (url.Length == 0 || key.Length == 0)
         {
             _listButton.Subtitle = "Enter the server address and admin key first.";
