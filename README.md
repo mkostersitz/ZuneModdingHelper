@@ -1,9 +1,11 @@
-# Zune Modding Helper
+﻿# Zune Modding Helper
 
 The Zune Modding Helper, or ZMH for short, is a portable tool for modifying the desktop Zune software. It includes the following mods:
 - **Features Override:** Re-enables access to some features disabled by Microsoft, such as the Social and Marketplace tabs. Does not restore functionality of those features, but shows them in the software.
 - **Fix Video Sync:** Resolves "Error C00D11CD" when attempting to sync video to a Zune device using Windows 10 1607 (Anniversary Update) or newer.
 - **Community Webservices:** Partially restores online features such as the Marketplace by patching the Zune desktop software to use the community's recreation of Microsoft's Zune servers at zunes.me (instead of zune.net).
+- **Private Server:** Points the Zune software at your own [ZuneNetApi](https://github.com/mkostersitz/ZuneNetApi) server instead of a public one. Maps the original zune.net service names (and optionally metaservices, login.live.com and live.zune.net for sign-in), plus the usage telemetry names m.webtrends.com and sqm.microsoft.com (answered and discarded by the server), to your server's IP in the hosts file, trusts your server's private CA certificates, turns on the related feature overrides and checks each service. Reset removes its hosts entries and the certificates it added.
+- **Private Server Accounts:** Adds a user to your private server, or changes a user's password, so they can sign in to the Zune software. Needs `ZUNE_ADMIN_KEY` set on the server (see ZuneNetApi's README).
 - **Background Image:** Replaces the "Zero" background with an image of your choice.
 - **MusicBrainz ID Locator:** Puts MusicBrainz IDs added by MusicBrainz Picard and mp3tag where the Zune software can use it to show additional information provided by Community Webservices.
 

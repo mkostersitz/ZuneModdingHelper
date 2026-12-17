@@ -16,6 +16,8 @@ public class ModManager
         new FeaturesOverrideModFactory(),
         new VideoSyncModFactory(),
         new WebservicesModFactory(),
+        new PrivateServerModFactory(),
+        new PrivateServerAccountsModFactory(),
         new BackgroundImageModFactory(),
         new MbidLocatorModFactory(),
     ];
