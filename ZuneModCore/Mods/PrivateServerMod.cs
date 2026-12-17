@@ -83,6 +83,13 @@ public class PrivateServerMod(ModMetadata metadata, ILogger<PrivateServerMod> lo
     internal static readonly string[] SignInHosts = ["login.live.com", "live.zune.net"];
 
     /// <summary>
+    /// Usage telemetry (WebTrends dcs.gif pings, SQM uploads). The server answers these with an
+    /// empty reply and keeps nothing, so the Zune software stops waiting on DNS failures.
+    /// resources.zune.net/shipasserts.xml is covered by <see cref="ZuneHosts"/>.
+    /// </summary>
+    internal static readonly string[] TelemetryHosts = ["m.webtrends.com", "sqm.microsoft.com"];
+
+    /// <summary>
     /// A hosts entry for this makes msidcrl download a ppcrlconfig that fails its signature check,
     /// so it is always removed (never added).
     /// </summary>
@@ -172,7 +179,7 @@ public class PrivateServerMod(ModMetadata metadata, ILogger<PrivateServerMod> lo
             return $"Couldn't trust the CA certificates: {ex.Message}";
         }
 
-        List<string> hostnames = [.. ZuneHosts.Select(h => h.Hostname)];
+        List<string> hostnames = [.. ZuneHosts.Select(h => h.Hostname), .. TelemetryHosts];
         if (_metaBool.State)
             hostnames.AddRange(MetaservicesHosts);
         if (_signInBool.State)
